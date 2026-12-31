@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#092337">
+<link rel="icon" href="data:,">
+<title>壁虎借脚 · Gecko Grip</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071c30;color:ivory;font-family:"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;overflow:hidden}
+#splash{display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 50% 63%,#195951,#0d2b40 50%,#070f23);color:#ffdd91}
+#splash svg{height:68px;animation:breathe 1.6s infinite alternate}
+#splash strong{font:700 32px "Songti SC",serif;letter-spacing:.2em;margin:22px 0;color:#fffdea}
+#splash span{font-size:13px;letter-spacing:.19em}
+@keyframes breathe{to{filter:drop-shadow(0 0 14px #ffa);transform:translateY(-6px) rotate(8deg)}}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab;width:100%;height:100%}
+canvas:active{cursor:grabbing}
+#shade{pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at 50% 44%,transparent 45%,#030b1c70 99%),linear-gradient(#010d1f65,transparent 22%,transparent 80%,#010b1d91)}
+header{position:fixed;inset:max(25px,env(safe-area-inset-top)) 3vw auto;display:flex;align-items:center;pointer-events:none;text-shadow:0 2px 12px #021026}
+h1{display:flex;flex-direction:column;gap:4px;font:700 clamp(23px,2.15vw,36px) "Songti SC","STSong",serif;letter-spacing:.15em;margin:0 auto 0 0;color:#fffde6}
+h1 small{font:600 10px ui-serif,Georgia,serif;letter-spacing:.42em;color:#ffda91}
+header svg.logo{height:40px;color:#ffca6c;transform:rotate(-26deg);margin-right:14px}
+button,aside,#hint{border:1px solid #e6f6ff38;background:#09202cce;backdrop-filter:blur(15px);color:#fff8db;box-shadow:0 5px 22px #01152142}
+button{width:45px;height:45px;font:22px Georgia;border-radius:50%;pointer-events:auto;cursor:pointer;display:grid;place-items:center;margin-left:11px}
+button:hover,button:focus-visible,button[aria-expanded=true]{background:#165558;color:#ffde87}
+aside{position:fixed;right:3vw;top:96px;border-radius:20px;padding:20px 24px;max-width:min(92vw,332px);font-size:14px;line-height:1.8}
+aside p{margin:0 0 12px}aside b{color:#ffda91}aside small{color:#b6cad9}
+footer{pointer-events:none;position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:0;width:100%;display:grid;justify-items:center;gap:11px}
+#hint{font-size:15px;letter-spacing:.06em;padding:12px 21px;border-radius:32px;display:flex;align-items:center;gap:10px}
+#hint svg{color:#ffd278;width:21px;height:21px}
+footer small{font-size:12px;letter-spacing:.14em;text-shadow:0 1px 7px #00112b;color:#d5eafa}
+@media(max-width:600px){header{left:18px;right:18px}header svg.logo{height:30px;margin-right:10px}h1 small{font-size:8px}button{width:39px;height:39px;margin-left:7px}#hint{font-size:13px;letter-spacing:0;padding:12px 15px}footer small{font-size:10px;letter-spacing:0}}
+</style>
+  <script type="module" crossorigin src="/gecko-grip-web/assets/index-1K2C6Y4s.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="paw" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="currentColor"><path fill="none" d="M20 41Q26 35 22 26L7 18M23 26L17 7M25 25L31 6M26 27L42 16M26 30L43 30"/><ellipse cx="23" cy="29" rx="6" ry="6"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="6" r="3"/><circle cx="32" cy="6" r="3"/><circle cx="42" cy="16" r="3"/><circle cx="43" cy="30" r="3"/></g></symbol></svg>
+<div id="splash" role="status"><svg viewBox="0 0 48 48"><use href="#paw"/></svg><strong>壁虎借脚</strong><span>雨落青砖，萤火渐亮…</span></div>
+<canvas aria-label="拖动壁虎的金色趾垫和尾尖"></canvas>
+<div id="shade"></div>
+<header>
+<svg class="logo" viewBox="0 0 48 48"><use href="#paw"/></svg>
+<h1>壁虎借脚<small>GECKO GRIP</small></h1>
+<button id="help" aria-label="玩法提示" aria-expanded="false">?</button>
+<button id="reset" aria-label="重置" title="重置"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+</header>
+<aside hidden>
+<p><b>送幼崽上篷</b><br>先把靠玻璃的后爪往右下挪，再把最高的前爪拖到墙角。让尾尖擦过红篷顶。</p>
+<p><b>倒挂捉蛾</b><br>复位后，拖幼崽身下的尾尖，贴上玻璃高处。轻点两只后爪，倒悬时拖前爪去碰飞蛾。</p>
+<small>轻点可揭爪或贴回，拉得太远会滑脱。摆动中也能换支点。</small>
+</aside>
+<footer><div id="hint"><svg viewBox="0 0 48 48"><use href="#paw"/></svg><span></span></div><small>拖尾尖贴玻璃　·　轻点揭爪　·　拖背景环顾　·　双指或滚轮缩放</small></footer>
+<!-- GAME-LOADING-BOOT:START -->
+<style data-game-loading>
+#splash{position:fixed;inset:0;z-index:2147483647;transition:opacity .32s ease}
+#splash[data-loading-state="done"]{opacity:0;pointer-events:none}
+#splash [data-loading-progress]{display:flex;align-items:center;gap:10px;width:min(240px,64vw);margin-top:12px}
+#splash [data-loading-progress][hidden]{display:none}
+#splash [data-loading-progress] progress{flex:1;height:6px;accent-color:currentColor}
+#splash [data-loading-percent]{font-style:normal;font-size:12px;letter-spacing:.04em;min-width:3em;text-align:right;font-variant-numeric:tabular-nums;opacity:.88}
+#splash [data-loading-retry]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+#splash [data-loading-retry][hidden]{display:none}
+#splash [data-loading-error]{margin:0;font-size:13px;opacity:.9;letter-spacing:.04em}
+#splash [data-loading-retry-btn]{appearance:none;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 18px;border-radius:999px;font:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer}
+#splash [data-loading-retry-btn]:hover{opacity:.82}
+@media (prefers-reduced-motion:reduce){#splash{transition:none}}
+</style>
+<script data-game-loading>
+(function(){
+  var el=document.getElementById('splash');
+  if(!el||window.__GAME_LOADING__)return;
+  el.setAttribute('data-loading-state','loading');
+  var textEl=el.querySelector('[data-loading-text]')||el.querySelector('span');
+  if(textEl)textEl.setAttribute('data-loading-text','');
+  var progWrap=el.querySelector('[data-loading-progress]');
+  if(!progWrap){
+    progWrap=document.createElement('div');
+    progWrap.setAttribute('data-loading-progress','');
+    progWrap.hidden=true;
+    progWrap.innerHTML='<progress value="0" max="1" aria-label="加载进度"></progress><em data-loading-percent></em>';
+    el.appendChild(progWrap);
+  }
+  var bar=progWrap.querySelector('progress');
+  var pct=progWrap.querySelector('[data-loading-percent]');
+  var retryWrap=el.querySelector('[data-loading-retry]');
+  if(!retryWrap){
+    retryWrap=document.createElement('div');
+    retryWrap.setAttribute('data-loading-retry','');
+    retryWrap.hidden=true;
+    retryWrap.innerHTML='<p data-loading-error></p><button type="button" data-loading-retry-btn>重新加载</button>';
+    el.appendChild(retryWrap);
+  }
+  var errEl=retryWrap.querySelector('[data-loading-error]');
+  var retryBtn=retryWrap.querySelector('[data-loading-retry-btn]');
+  if(retryBtn){retryBtn.onclick=function(){location.reload();};}
+  var state='loading';
+  var STALL_MS=45000;
+  var slowMsg='加载耗时较长，可点击重试';
+  var slowTimer=0;
+  var lastRatio=-1;
+  var lastMsg=textEl?textEl.textContent:'';
+  function clearSlow(){
+    if(slowTimer){clearTimeout(slowTimer);slowTimer=0;}
+  }
+  function hideSlow(){
+    el.removeAttribute('data-loading-slow');
+    if(errEl&&errEl.textContent===slowMsg)errEl.textContent='';
+    if(state==='loading')retryWrap.hidden=true;
+  }
+  function armSlow(){
+    clearSlow();
+    if(state!=='loading')return;
+    slowTimer=setTimeout(function(){
+      if(state!=='loading')return;
+      el.setAttribute('data-loading-slow','true');
+      if(errEl&&!errEl.textContent)errEl.textContent=slowMsg;
+      retryWrap.hidden=false;
+    },STALL_MS);
+  }
+  function bumpSlow(){
+    hideSlow();
+    armSlow();
+  }
+  armSlow();
+  function cleanup(){
+    clearSlow();
+    window.removeEventListener('error',onErr,true);
+    window.removeEventListener('unhandledrejection',onRej);
+  }
+  function fail(msg){
+    if(state==='done')return;
+    state='error';
+    cleanup();
+    el.removeAttribute('data-loading-slow');
+    el.setAttribute('data-loading-state','error');
+    if(errEl)errEl.textContent=msg||'资源加载失败，请检查网络后重试';
+    retryWrap.hidden=false;
+  }
+  function onErr(e){
+    if(state!=='loading')return;
+    var t=e&&e.target;
+    if(t&&t!==window&&(t.tagName==='SCRIPT'||(t.tagName==='LINK'&&t.rel==='stylesheet'))){
+      fail('核心资源加载失败，请检查网络后重试');
+      return;
+    }
+    if(e&&e.error){fail('游戏启动异常，请点击重新加载');}
+  }
+  function onRej(){
+    if(state!=='loading')return;
+    fail('资源初始化失败，请点击重新加载');
+  }
+  window.addEventListener('error',onErr,true);
+  window.addEventListener('unhandledrejection',onRej);
+  window.__GAME_LOADING__={
+    getState:function(){return state;},
+    setMessage:function(msg){
+      if(state!=='loading'||!msg)return;
+      var s=String(msg);
+      if(textEl)textEl.textContent=s;
+      if(s!==lastMsg){lastMsg=s;bumpSlow();}
+    },
+    setProgress:function(loaded,total,msg){
+      if(state!=='loading')return;
+      var advanced=false;
+      if(msg){
+        var s=String(msg);
+        if(textEl)textEl.textContent=s;
+        if(s!==lastMsg){lastMsg=s;lastRatio=-1;advanced=true;}
+      }
+      if(typeof total==='number'&&total>0&&typeof loaded==='number'&&loaded>=0){
+        var r=Math.max(0,Math.min(1,loaded/total));
+        progWrap.hidden=false;
+        if(bar)bar.value=r;
+        if(pct)pct.textContent=Math.round(r*100)+'%';
+        if(r>lastRatio){lastRatio=r;advanced=true;}
+      }
+      if(advanced)bumpSlow();
+    },
+    fail:fail,
+    ready:function(){
+      if(state!=='loading')return;
+      state='done';
+      cleanup();
+      var remove=function(){if(el.parentNode)el.parentNode.removeChild(el);};
+      var hide=function(){
+        el.setAttribute('data-loading-state','done');
+        el.addEventListener('transitionend',remove,{once:true});
+        setTimeout(remove,500);
+      };
+      if(typeof requestAnimationFrame==='function')requestAnimationFrame(hide);
+      else hide();
+    }
+  };
+})();
+</script>
+<!-- GAME-LOADING-BOOT:END -->
+</body></html>
